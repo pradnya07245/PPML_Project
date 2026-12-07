@@ -1,0 +1,964 @@
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>PPML System | Privacy-Preserving ML</title>-->
+<!--    <link rel="stylesheet" href="/css/style.css?v=3">-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="app">-->
+
+<!--    &lt;!&ndash; Sidebar &ndash;&gt;-->
+<!--    <aside class="sidebar">-->
+<!--        <div class="brand">-->
+<!--            <div class="brand-icon">P</div>-->
+<!--            <div>-->
+<!--                <h2>PPML System</h2>-->
+<!--                <small>Privacy-Preserving ML</small>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="nav-heading">MAIN MENU</div>-->
+<!--        <nav>-->
+<!--            <a href="#overview" class="nav-link active" data-section="overview">▦ <span>Overview</span></a>-->
+<!--            <a href="#prediction" class="nav-link" data-section="prediction">♡ <span>Heart Prediction</span></a>-->
+<!--            <a href="#age" class="nav-link" data-section="age">⌁ <span>CKKS Age Evaluation</span></a>-->
+<!--            <a href="#thal" class="nav-link" data-section="thal">◇ <span>CKKS Comparison</span></a>-->
+<!--            <a href="#history" class="nav-link" data-section="history">◷ <span>Prediction History</span></a>-->
+<!--            <a href="#analysis" class="nav-link" data-section="analysis">▤ <span>Model Analysis</span></a>-->
+<!--            <a href="#about" class="nav-link" data-section="about">ⓘ <span>About Project</span></a>-->
+<!--        </nav>-->
+
+<!--        <div class="sidebar-bottom">-->
+<!--            <div class="security-card">-->
+<!--                <div class="security-icon">🔐</div>-->
+<!--                <strong>Privacy First</strong>-->
+<!--                <small>Exploring secure machine learning using CKKS encryption.</small>-->
+<!--            </div>-->
+<!--            <small>Academic Project · 2026</small>-->
+<!--        </div>-->
+<!--    </aside>-->
+
+<!--    &lt;!&ndash; Main content &ndash;&gt;-->
+<!--    <main class="main">-->
+
+<!--        <header class="topbar">-->
+<!--            <div>-->
+<!--                <div class="eyebrow">PRIVACY-PRESERVING HEALTHCARE</div>-->
+<!--                <h2 id="pageTitle">Overview</h2>-->
+<!--            </div>-->
+<!--            <div class="status-pill"><span></span> System Dashboard</div>-->
+<!--        </header>-->
+
+<!--        &lt;!&ndash; OVERVIEW &ndash;&gt;-->
+<!--        <section id="overview" class="page-section active">-->
+<!--            <div class="hero">-->
+<!--                <div>-->
+<!--                    <div class="eyebrow light">WELCOME TO PPML SYSTEM</div>-->
+<!--                    <h1>Privacy-Preserving<br>Machine Learning</h1>-->
+<!--                    <p>-->
+<!--                        A research-oriented prototype combining machine learning-->
+<!--                        and homomorphic encryption for privacy-aware healthcare computation.-->
+<!--                    </p>-->
+<!--                    <a href="#prediction" class="primary-btn" data-section="prediction">-->
+<!--                        Start Prediction →-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--                <div class="hero-art">🔐</div>-->
+<!--            </div>-->
+
+<!--            <div class="section-heading">-->
+<!--                <div>-->
+<!--                    <h3>Project Overview</h3>-->
+<!--                    <p>Key components of the implemented system</p>-->
+<!--                </div>-->
+<!--            </div>-->
+
+
+<!--            <div class="stats-grid">-->
+<!--                <div class="stat-card">-->
+<!--                    <div class="stat-icon blue">📊</div>-->
+<!--                    <div class="stat-label">Total Predictions</div>-->
+<!--                    <div class="stat-value" id="totalPredictions">Loading...</div>-->
+<!--                    <div class="stat-note">Saved in PostgreSQL</div>-->
+<!--                </div>-->
+
+<!--                <div class="stat-card">-->
+<!--                    <div class="stat-icon purple">❤️</div>-->
+<!--                    <div class="stat-label">Disease Predicted</div>-->
+<!--                    <div class="stat-value" id="diseasePredicted">Loading...</div>-->
+<!--                    <div class="stat-note">Model prediction: class 1</div>-->
+<!--                </div>-->
+
+<!--                <div class="stat-card">-->
+<!--                    <div class="stat-icon green">✓</div>-->
+<!--                    <div class="stat-label">No Disease Predicted</div>-->
+<!--                    <div class="stat-value" id="noDiseasePredicted">Loading...</div>-->
+<!--                    <div class="stat-note">Model prediction: class 0</div>-->
+<!--                </div>-->
+
+<!--                <div class="stat-card">-->
+<!--                    <div class="stat-icon orange">📈</div>-->
+<!--                    <div class="stat-label">Latest Class-1 Probability</div>-->
+<!--                    <div class="stat-value" id="latestProbability">Loading...</div>-->
+<!--                    <div class="stat-note">Latest model output</div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+
+<!--            <div class="content-grid">-->
+<!--                <div class="panel">-->
+<!--                    <h3>System Architecture</h3>-->
+<!--                    <p class="muted">Main technologies used in the prototype.</p>-->
+<!--                    <div class="architecture">-->
+<!--                        <div class="architecture-item">🌐 <span>HTML, CSS, JavaScript</span></div>-->
+<!--                        <div class="architecture-arrow">↓</div>-->
+<!--                        <div class="architecture-item">☕ <span>Spring Boot REST API</span></div>-->
+<!--                        <div class="architecture-arrow">↓</div>-->
+<!--                        <div class="architecture-item">🌳 <span>XGBoost Machine Learning</span></div>-->
+<!--                        <div class="architecture-arrow">↓</div>-->
+<!--                        <div class="architecture-item">🔐 <span>OpenFHE CKKS Engine</span></div>-->
+<!--                        <div class="architecture-arrow">↓</div>-->
+<!--                        <div class="architecture-item">🗄️ <span>PostgreSQL Database</span></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="panel">-->
+<!--                    <h3>Project Highlights</h3>-->
+<!--                    <div class="highlight-list">-->
+<!--                        <div><span class="check">✓</span><span>Heart disease prediction using XGBoost</span></div>-->
+<!--                        <div><span class="check">✓</span><span>CKKS-based encrypted computation demonstration</span></div>-->
+<!--                        <div><span class="check">✓</span><span>Java Spring Boot backend APIs</span></div>-->
+<!--                        <div><span class="check">✓</span><span>PostgreSQL prediction record storage</span></div>-->
+<!--                        <div><span class="check">✓</span><span>Interactive web dashboard</span></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; HEART PREDICTION &ndash;&gt;-->
+<!--        <section id="prediction" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>Heart Disease Prediction</h2>-->
+<!--                <p>Enter the 13 clinical attributes to generate an ML model prediction.</p>-->
+<!--            </div>-->
+
+<!--            <div class="panel">-->
+<!--                <form id="predictionForm">-->
+<!--                    <h3>Patient Input Parameters</h3>-->
+<!--                    <p class="muted">Enter the dataset feature values below.</p>-->
+
+<!--                    <div class="form-grid">-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Age</label>-->
+<!--                            <input type="number" id="age" min="1" max="120" value="63" required>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Sex</label>-->
+<!--                            <select id="sex">-->
+<!--                                <option value="1">Male (1)</option>-->
+<!--                                <option value="0">Female (0)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Chest Pain Type</label>-->
+<!--                            <select id="cp">-->
+<!--                                <option value="1">Typical angina (1)</option>-->
+<!--                                <option value="2">Atypical angina (2)</option>-->
+<!--                                <option value="3" selected>Non-anginal pain (3)</option>-->
+<!--                                <option value="4">Asymptomatic (4)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Resting Blood Pressure</label>-->
+<!--                            <input type="number" id="trestbps" value="145" required>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Serum Cholesterol</label>-->
+<!--                            <input type="number" id="chol" value="233" required>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Fasting Blood Sugar</label>-->
+<!--                            <select id="fbs">-->
+<!--                                <option value="0">≤ 120 mg/dl (0)</option>-->
+<!--                                <option value="1">> 120 mg/dl (1)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Resting ECG</label>-->
+<!--                            <select id="restecg">-->
+<!--                                <option value="0">Normal (0)</option>-->
+<!--                                <option value="1">ST-T abnormality (1)</option>-->
+<!--                                <option value="2">LV hypertrophy (2)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Maximum Heart Rate</label>-->
+<!--                            <input type="number" id="thalach" value="150" required>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Exercise-Induced Angina</label>-->
+<!--                            <select id="exang">-->
+<!--                                <option value="0">No (0)</option>-->
+<!--                                <option value="1">Yes (1)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>ST Depression (Oldpeak)</label>-->
+<!--                            <input type="number" id="oldpeak" step="0.1" value="2.3" required>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>ST Slope</label>-->
+<!--                            <select id="slope">-->
+<!--                                <option value="1">Upsloping (1)</option>-->
+<!--                                <option value="2">Flat (2)</option>-->
+<!--                                <option value="3">Downsloping (3)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Number of Major Vessels (CA)</label>-->
+<!--                            <select id="ca">-->
+<!--                                <option value="0">0</option>-->
+<!--                                <option value="1">1</option>-->
+<!--                                <option value="2">2</option>-->
+<!--                                <option value="3">3</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                        <div class="form-group">-->
+<!--                            <label>Thal</label>-->
+<!--                            <select id="thal">-->
+<!--                                <option value="3">Normal (3)</option>-->
+<!--                                <option value="6" selected>Fixed defect (6)</option>-->
+<!--                                <option value="7">Reversible defect (7)</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <button type="submit" class="primary-btn">Generate Prediction →</button>-->
+<!--                </form>-->
+
+<!--                <div id="predictionResult" class="result-box hidden"></div>-->
+<!--            </div>-->
+<!--            <p class="disclaimer">Academic demonstration only. This output is not a medical diagnosis or a substitute for professional medical advice.</p>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; CKKS AGE &ndash;&gt;-->
+<!--        <section id="age" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>CKKS Age Evaluation</h2>-->
+<!--                <p>Demonstration of approximate computation using the OpenFHE CKKS scheme.</p>-->
+<!--            </div>-->
+
+<!--            <div class="panel narrow-panel">-->
+<!--                <div class="large-icon">🔐</div>-->
+<!--                <h3>Encrypted Age Computation</h3>-->
+<!--                <p class="muted">Enter an age to run the CKKS evaluation demonstration.</p>-->
+
+<!--                <form id="ageForm">-->
+<!--                    <div class="form-group">-->
+<!--                        <label for="ageInput">Age (1–120)</label>-->
+<!--                        <input type="number" id="ageInput" min="1" max="120" value="63" required>-->
+<!--                    </div>-->
+<!--                    <button type="submit" class="primary-btn">Evaluate with CKKS</button>-->
+<!--                </form>-->
+<!--                <div id="ageResult" class="result-box hidden"></div>-->
+<!--            </div>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; CKKS THAL &ndash;&gt;-->
+<!--        <section id="thal" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>CKKS Comparison Demonstration</h2>-->
+<!--                <p>Explore approximate comparison and branch selection using the CKKS demo engine.</p>-->
+<!--            </div>-->
+
+<!--            <div class="panel narrow-panel">-->
+<!--                <div class="large-icon">⚙️</div>-->
+<!--                <h3>Thal Value Comparison</h3>-->
+<!--                <p class="muted">Select a thal value to evaluate the approximate comparison.</p>-->
+
+<!--                <form id="thalForm">-->
+<!--                    <div class="form-group">-->
+<!--                        <label for="thalInput">Thal Value</label>-->
+<!--                        <select id="thalInput">-->
+<!--                            <option value="3">3 – Normal</option>-->
+<!--                            <option value="6">6 – Fixed defect</option>-->
+<!--                            <option value="7">7 – Reversible defect</option>-->
+<!--                        </select>-->
+<!--                    </div>-->
+<!--                    <button type="submit" class="primary-btn">Run CKKS Comparison</button>-->
+<!--                </form>-->
+<!--                <div id="thalResult" class="result-box hidden"></div>-->
+<!--            </div>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; HISTORY &ndash;&gt;-->
+<!--        <section id="history" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>Prediction History</h2>-->
+<!--                <p>View previously saved heart disease prediction records.</p>-->
+<!--            </div>-->
+
+<!--            <div class="panel">-->
+<!--                <div class="panel-header">-->
+<!--                    <div>-->
+<!--                        <h3>Saved Predictions</h3>-->
+<!--                        <p class="muted">Prediction records stored in PostgreSQL.</p>-->
+<!--                    </div>-->
+<!--                    <button id="refreshHistory" class="secondary-btn" type="button">↻ Refresh</button>-->
+<!--                </div>-->
+<!--                <div id="historyContent" class="history-empty">-->
+<!--                    <div class="large-icon">🗂️</div>-->
+<!--                    <h3>Prediction Records</h3>-->
+<!--                    <p>Live prediction records retrieved from the PostgreSQL database.</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; MODEL ANALYSIS &ndash;&gt;-->
+<!--        <section id="analysis" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>Model Analysis</h2>-->
+<!--                <p>Performance evaluation of the trained XGBoost model on the test dataset.</p>-->
+<!--            </div>-->
+
+
+<!--            <div class="content-grid">-->
+<!--                <div class="panel">-->
+<!--                    <h3>Confusion Matrix</h3>-->
+<!--                    <p class="muted">Test dataset: 44 records</p>-->
+<!--                    <table class="data-table">-->
+<!--                        <thead>-->
+<!--                        <tr><th></th><th>Predicted 0</th><th>Predicted 1</th></tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+<!--                        <tr><th>Actual 0</th><td class="good-cell">23 (TN)</td><td>1 (FP)</td></tr>-->
+<!--                        <tr><th>Actual 1</th><td>6 (FN)</td><td class="good-cell">14 (TP)</td></tr>-->
+<!--                        </tbody>-->
+<!--                    </table>-->
+<!--                </div>-->
+
+<!--                <div class="panel">-->
+<!--                    <h3>Model Information</h3>-->
+<!--                    <div class="info-row"><span>Algorithm</span><strong>XGBoost</strong></div>-->
+<!--                    <div class="info-row"><span>Number of trees</span><strong>100</strong></div>-->
+<!--                    <div class="info-row"><span>Input features</span><strong>13</strong></div>-->
+<!--                    <div class="info-row"><span>Training records</span><strong>208</strong></div>-->
+<!--                    <div class="info-row"><span>Validation records</span><strong>45</strong></div>-->
+<!--                    <div class="info-row"><span>Test records</span><strong>44</strong></div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <p class="disclaimer">These are experimental results on a small public dataset. They do not establish clinical performance or medical reliability.</p>-->
+<!--        </section>-->
+
+<!--        &lt;!&ndash; ABOUT &ndash;&gt;-->
+<!--        <section id="about" class="page-section">-->
+<!--            <div class="page-intro">-->
+<!--                <h2>About the Project</h2>-->
+<!--                <p>Understanding the purpose, technologies, and workflow of the PPML prototype.</p>-->
+<!--            </div>-->
+
+<!--            <div class="panel">-->
+<!--                <h3>Privacy-Preserving Machine Learning for Healthcare</h3>-->
+<!--                <p class="about-text">-->
+<!--                    This project explores how machine learning and homomorphic encryption-->
+<!--                    can be used in a privacy-aware healthcare computing workflow. It uses-->
+<!--                    the UCI Cleveland Heart Disease dataset and an XGBoost model for-->
+<!--                    prediction. It also demonstrates approximate encrypted computation-->
+<!--                    using the CKKS scheme provided by OpenFHE.-->
+<!--                </p>-->
+<!--            </div>-->
+
+<!--            <div class="content-grid">-->
+<!--                <div class="panel">-->
+<!--                    <h3>Technologies Used</h3>-->
+<!--                    <div class="tech-tags">-->
+<!--                        <span>Java</span><span>Spring Boot</span><span>XGBoost4J</span>-->
+<!--                        <span>OpenFHE</span><span>CKKS</span><span>C++</span>-->
+<!--                        <span>Python</span><span>PostgreSQL</span>-->
+<!--                        <span>HTML</span><span>CSS</span><span>JavaScript</span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="panel">-->
+<!--                    <h3>Project Objectives</h3>-->
+<!--                    <div class="highlight-list">-->
+<!--                        <div><span class="check">✓</span><span>Build a machine learning prediction prototype.</span></div>-->
+<!--                        <div><span class="check">✓</span><span>Explore computation on encrypted numerical data.</span></div>-->
+<!--                        <div><span class="check">✓</span><span>Connect frontend and backend using REST APIs.</span></div>-->
+<!--                        <div><span class="check">✓</span><span>Store prediction records in a database.</span></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="panel">-->
+<!--                <h3>Important Scope Note</h3>-->
+<!--                <p class="about-text">-->
+<!--                    The current implementation demonstrates XGBoost prediction and a-->
+<!--                    separate CKKS encrypted-computation workflow. It does not yet perform-->
+<!--                    complete XGBoost inference directly on encrypted patient data.-->
+<!--                </p>-->
+<!--            </div>-->
+<!--        </section>-->
+
+<!--        <footer class="footer">-->
+<!--            PPML System · Academic Project · 2026-->
+<!--        </footer>-->
+<!--    </main>-->
+<!--</div>-->
+
+<!--<script src="/js/script.js?v=3"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPML System | Privacy-Preserving ML</title>
+    <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>PPML System</h2>
+                <small>Privacy-Preserving ML</small>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav>
+            <a href="#overview" class="nav-link active" data-section="overview">▦ <span>Overview</span></a>
+            <a href="#prediction" class="nav-link" data-section="prediction">♡ <span>Heart Prediction</span></a>
+            <a href="#age" class="nav-link" data-section="age">⌁ <span>CKKS Age Evaluation</span></a>
+            <a href="#thal" class="nav-link" data-section="thal">◇ <span>CKKS Comparison</span></a>
+            <a href="#history" class="nav-link" data-section="history">◷ <span>Prediction History</span></a>
+            <a href="#analysis" class="nav-link" data-section="analysis">▤ <span>Model Analysis</span></a>
+            <a href="#about" class="nav-link" data-section="about">ⓘ <span>About Project</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="security-card">
+                <div class="security-icon">🔐</div>
+                <strong>Privacy First</strong>
+                <small>Exploring secure computation using CKKS encryption.</small>
+            </div>
+            <small>Academic Project · 2026</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">PRIVACY-PRESERVING HEALTHCARE</div>
+                <h2 id="pageTitle">Overview</h2>
+            </div>
+
+            <div class="status-pill">
+                <span></span> System Dashboard
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="page-section active">
+
+            <div class="hero">
+                <div>
+                    <div class="eyebrow light">WELCOME TO PPML SYSTEM</div>
+
+                    <h1>
+                        Privacy-Preserving<br>
+                        Machine Learning
+                    </h1>
+
+                    <p>
+                        A healthcare research prototype for heart disease
+                        prediction and privacy-aware encrypted computation.
+                    </p>
+
+                    <a href="#prediction" class="primary-btn" data-section="prediction">
+                        Start Prediction →
+                    </a>
+                </div>
+
+                <div class="hero-art">🔐</div>
+            </div>
+
+
+            <!-- LIVE STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h3>Prediction Overview</h3>
+                    <p>Live statistics from saved prediction records</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📊</div>
+                    <div class="stat-label">Total Predictions</div>
+                    <div class="stat-value" id="totalPredictions">Loading...</div>
+                    <div class="stat-note">Saved in PostgreSQL</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">❤️</div>
+                    <div class="stat-label">Disease Predicted</div>
+                    <div class="stat-value" id="diseasePredicted">Loading...</div>
+                    <div class="stat-note">Model prediction: class 1</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-label">No Disease Predicted</div>
+                    <div class="stat-value" id="noDiseasePredicted">Loading...</div>
+                    <div class="stat-note">Model prediction: class 0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">📈</div>
+                    <div class="stat-label">Latest Class-1 Probability</div>
+                    <div class="stat-value" id="latestProbability">Loading...</div>
+                    <div class="stat-note">Latest model output</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HEART PREDICTION -->
+        <section id="prediction" class="page-section">
+
+            <div class="page-intro">
+                <h2>Heart Disease Prediction</h2>
+                <p>Enter the 13 clinical attributes to generate an ML model prediction.</p>
+            </div>
+
+            <div class="panel">
+
+                <form id="predictionForm">
+
+                    <h3>Patient Input Parameters</h3>
+                    <p class="muted">Enter the dataset feature values below.</p>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="age" min="1" max="120" value="63" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sex</label>
+                            <select id="sex">
+                                <option value="1">Male (1)</option>
+                                <option value="0">Female (0)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chest Pain Type</label>
+                            <select id="cp">
+                                <option value="1">Typical angina (1)</option>
+                                <option value="2">Atypical angina (2)</option>
+                                <option value="3" selected>Non-anginal pain (3)</option>
+                                <option value="4">Asymptomatic (4)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Resting Blood Pressure</label>
+                            <input type="number" id="trestbps" value="145" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Serum Cholesterol</label>
+                            <input type="number" id="chol" value="233" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fasting Blood Sugar</label>
+                            <select id="fbs">
+                                <option value="0">≤ 120 mg/dl (0)</option>
+                                <option value="1">> 120 mg/dl (1)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Resting ECG</label>
+                            <select id="restecg">
+                                <option value="0">Normal (0)</option>
+                                <option value="1">ST-T abnormality (1)</option>
+                                <option value="2">LV hypertrophy (2)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Maximum Heart Rate</label>
+                            <input type="number" id="thalach" value="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Exercise-Induced Angina</label>
+                            <select id="exang">
+                                <option value="0">No (0)</option>
+                                <option value="1">Yes (1)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ST Depression (Oldpeak)</label>
+                            <input type="number" id="oldpeak" step="0.1" value="2.3" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ST Slope</label>
+                            <select id="slope">
+                                <option value="1">Upsloping (1)</option>
+                                <option value="2">Flat (2)</option>
+                                <option value="3">Downsloping (3)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Major Vessels (CA)</label>
+                            <select id="ca">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thal</label>
+                            <select id="thal">
+                                <option value="3">Normal (3)</option>
+                                <option value="6" selected>Fixed defect (6)</option>
+                                <option value="7">Reversible defect (7)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Generate Prediction →
+                    </button>
+
+                </form>
+
+                <div id="predictionResult" class="result-box hidden"></div>
+
+            </div>
+
+            <p class="disclaimer">
+                Academic demonstration only. This output is not a medical diagnosis
+                or a substitute for professional medical advice.
+            </p>
+
+        </section>
+
+
+        <!-- CKKS AGE EVALUATION -->
+        <section id="age" class="page-section">
+
+            <div class="page-intro">
+                <h2>CKKS Age Evaluation</h2>
+                <p>Demonstration of approximate computation using the OpenFHE CKKS scheme.</p>
+            </div>
+
+            <div class="panel narrow-panel">
+
+                <div class="large-icon">🔐</div>
+
+                <h3>Encrypted Age Computation</h3>
+                <p class="muted">Enter an age to run the CKKS evaluation demonstration.</p>
+
+                <form id="ageForm">
+
+                    <div class="form-group">
+                        <label for="ageInput">Age (1–120)</label>
+                        <input type="number" id="ageInput" min="1" max="120" value="63" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Evaluate with CKKS
+                    </button>
+
+                </form>
+
+                <div id="ageResult" class="result-box hidden"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CKKS THAL COMPARISON -->
+        <section id="thal" class="page-section">
+
+            <div class="page-intro">
+                <h2>CKKS Comparison Demonstration</h2>
+                <p>Explore approximate comparison and branch selection using the CKKS demo engine.</p>
+            </div>
+
+            <div class="panel narrow-panel">
+
+                <div class="large-icon">⚙️</div>
+
+                <h3>Thal Value Comparison</h3>
+                <p class="muted">Select a thal value to evaluate the approximate comparison.</p>
+
+                <form id="thalForm">
+
+                    <div class="form-group">
+                        <label for="thalInput">Thal Value</label>
+
+                        <select id="thalInput">
+                            <option value="3">3 – Normal</option>
+                            <option value="6">6 – Fixed defect</option>
+                            <option value="7">7 – Reversible defect</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Run CKKS Comparison
+                    </button>
+
+                </form>
+
+                <div id="thalResult" class="result-box hidden"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION HISTORY -->
+        <section id="history" class="page-section">
+
+            <div class="page-intro">
+                <h2>Prediction History</h2>
+                <p>View previously saved heart disease prediction records.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Saved Predictions</h3>
+                        <p class="muted">Prediction records stored in PostgreSQL.</p>
+                    </div>
+
+                    <button id="refreshHistory" class="secondary-btn" type="button">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div id="historyContent" class="history-empty">
+                    <div class="large-icon">🗂️</div>
+                    <h3>Prediction Records</h3>
+                    <p>Loading prediction records...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODEL ANALYSIS -->
+        <section id="analysis" class="page-section">
+
+            <div class="page-intro">
+                <h2>Model Analysis</h2>
+                <p>Performance evaluation of the trained XGBoost model on the test dataset.</p>
+            </div>
+
+            <!-- MODEL PERFORMANCE -->
+            <div class="panel">
+
+                <h3>Model Performance</h3>
+
+                <div class="info-row">
+                    <span>Accuracy</span>
+                    <strong>84.09%</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Precision</span>
+                    <strong>93.33%</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Recall</span>
+                    <strong>70.00%</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>F1 Score</span>
+                    <strong>80.00%</strong>
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <!-- CONFUSION MATRIX -->
+                <div class="panel">
+
+                    <h3>Confusion Matrix</h3>
+                    <p class="muted">Test dataset: 44 records</p>
+
+                    <table class="data-table">
+
+                        <thead>
+                        <tr>
+                            <th></th>
+                            <th>Predicted 0</th>
+                            <th>Predicted 1</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr>
+                            <th>Actual 0</th>
+                            <td class="good-cell">23 (TN)</td>
+                            <td>1 (FP)</td>
+                        </tr>
+
+                        <tr>
+                            <th>Actual 1</th>
+                            <td>6 (FN)</td>
+                            <td class="good-cell">14 (TP)</td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- MODEL INFORMATION -->
+                <div class="panel">
+
+                    <h3>Model Information</h3>
+
+                    <div class="info-row">
+                        <span>Algorithm</span>
+                        <strong>XGBoost</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Number of trees</span>
+                        <strong>100</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Input features</span>
+                        <strong>13</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Training records</span>
+                        <strong>208</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Validation records</span>
+                        <strong>45</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Test records</span>
+                        <strong>44</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                These are experimental results on a small public dataset.
+                They do not establish clinical performance or medical reliability.
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT PROJECT -->
+        <section id="about" class="page-section">
+
+            <div class="page-intro">
+                <h2>About the Project</h2>
+                <p>Privacy-Preserving Machine Learning for Healthcare.</p>
+            </div>
+
+            <div class="panel">
+
+                <h3>Project Description</h3>
+
+                <p class="about-text">
+                    This project explores the use of machine learning and
+                    homomorphic encryption in healthcare applications.
+
+                    It uses the UCI Cleveland Heart Disease dataset and an
+                    XGBoost model to generate heart disease predictions.
+
+                    It also demonstrates approximate encrypted computation
+                    using the CKKS scheme implemented with OpenFHE.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Implementation Scope</h3>
+
+                <p class="about-text">
+                    The current implementation demonstrates XGBoost prediction
+                    and a separate CKKS encrypted-computation workflow.
+
+                    It does not yet perform complete XGBoost inference directly
+                    on encrypted patient data.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            PPML System · Academic Project · 2026
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/script.js?v=4"></script>
+
+</body>
+</html>
